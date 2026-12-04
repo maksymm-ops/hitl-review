@@ -72,7 +72,7 @@ window.hitlGather = (() => {
 
   function shift(element, y) {
     element.style.transform = y ? "translateY(" + y + "%)" : "";
-    element.style.visibility = Math.abs(y) >= 120 ? "hidden" : "";
+    element.style.visibility = Math.abs(y) >= 120 ? "hidden" : "visible";
   }
 
   function draw() {

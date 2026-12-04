@@ -167,6 +167,7 @@ a:focus-visible { outline: 1px solid var(--accent); outline-offset: 6px; }
 .title .ln { display: block; white-space: nowrap; }
 .title .m { display: inline-block; vertical-align: top; overflow: hidden; padding: .1em .06em .26em; margin: -.1em -.06em -.26em; }
 .title .m > i { display: inline-block; font-style: normal; will-change: transform; }
+html.js .titles .m > i { visibility: hidden; } /* gather.js reveals each line when its entrance starts */
 .title .flat { clip-path: inset(0 0 .41em); }   /* no descenders: the line rises from its baseline, not from the heads */
 .loop-word svg { display: inline-block; width: .816em; height: .56em; margin: 0 0 -.03em; overflow: visible; vertical-align: baseline; fill: currentColor; }
 
