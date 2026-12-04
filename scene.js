@@ -14,6 +14,9 @@
   const overheadImage = overheadShot.querySelector("img");
   const riseCanvas = document.querySelector(".studio-rise");
   const riseView = riseCanvas.getContext("2d");
+  // The same frame, tiny and stretched past its edges: the studio goes on around the footage when the camera is far away.
+  const riseRoom = document.querySelector(".studio-room");
+  const roomView = riseRoom.getContext("2d");
   const dip = document.querySelector(".studio-dip");
   // The first frame is the centered 2400 × 1350 crop at y=146 of the 2560 × 1920 portrait.
   const riseCrop = { top: 146 / 1920, width: 2400 / 1920, height: 1350 / 1920 };
@@ -58,22 +61,17 @@
   castMask.src = "assets/team-mask.webp";
   castMask.addEventListener("load", requestRender);
 
+  const PULL = .2;   // how much smaller the group gets on top of the footage
   let width = 0;
   let height = 0;
   let density = 1;
   let pending = 0;
   let riseForPass = null;
   let riseShown = -1;
-  // The still-to-film handoff uses the registered portraits. Once the camera moves,
-  // each step is an original 24 fps exposure from the same take.
-  const riseIntro = [0, 8, 14, 19, 23, 26, 28, 30, 32, 34, 36, 38, 40];
-  const riseTimes = riseIntro.concat(Array.from({ length: 199 }, (_, i) => i + 41));
+  let film = 0, filmTime = 0;   // the footage follows the scroll with a little weight
+  const footage = window.hitlRise;
   const rise = new window.FrameSequence({
-    count: riseTimes.length, behind: 9, ahead: 12, every: 28,
-    src: i => i < riseIntro.length
-      ? "assets/rise/r" + String(i).padStart(2, "0") + ".avif"
-      : "assets/rise/motion/" + String(riseTimes[i]).padStart(3, "0") + ".avif",
-    onload: requestRender
+    count: footage.count, file: footage.file, behind: 10, ahead: 22, every: 36, onload: requestRender
   });
 
   function clamp(value, min = 0, max = 1) {
@@ -338,40 +336,68 @@
     requestRender();
   }
 
+  function followScroll(target, time, snap) {
+    const elapsed = filmTime ? Math.min(time - filmTime, 50) : 1000 / 60;
+    film = snap ? target : lerp(film, target, 1 - Math.exp(-elapsed / 110));
+    if (Math.abs(target - film) < .0002) film = target;
+    filmTime = film === target ? 0 : time;
+    if (filmTime) requestRender();
+    return film;
+  }
+
+  // Draws the moment between two frames: both are first moved to the same camera position, so nothing doubles or steps.
+  function drawFilm(index, part) {
+    const put = (picture, step, alpha) => {
+      const zoom = Math.exp((footage.zoom[index + 1] ?? 0) * step);
+      const w = riseCanvas.width, h = riseCanvas.height;
+      riseView.globalAlpha = alpha;
+      riseView.drawImage(picture, w / 2 * (1 - zoom) + (footage.x[index + 1] ?? 0) * step,
+        h / 2 * (1 - zoom) + (footage.y[index + 1] ?? 0) * step, w * zoom, h * zoom);
+    };
+    put(rise.bitmaps[index], part, 1);
+    if (part > 0) put(rise.bitmaps[index + 1], part - 1, part);
+    riseView.globalAlpha = 1;
+  }
+
   function updateRise(progress, dissolve, reduced) {
     // Decode early, so even a quick scroll finds the frames ready; let go of them only back at the first screen.
     if (reduced || progress < .15) {
       if (rise.center >= 0 && (reduced || progress < .03)) rise.release();
       riseShown = -1;
       riseForPass = null;
-      riseCanvas.style.opacity = 0;
+      riseCanvas.style.opacity = riseRoom.style.opacity = 0;
       return false;
     }
     const playStart = .14;
-    const clipFrame = riseTimes.at(-1) * clamp((dissolve - playStart) / (1 - playStart));
-    let index = riseTimes.findLastIndex(time => time <= clipFrame);
-    if (index < riseTimes.length - 1 && riseTimes[index + 1] - clipFrame < clipFrame - riseTimes[index]) index++;
+    // The camera starts from rest: the first fifth of the way only gathers speed.
+    const t = clamp((dissolve - playStart) / (1 - playStart)), soft = .2;
+    const playhead = (footage.count - 1) * (t < soft ? t * t / (2 * soft) : t - soft / 2) / (1 - soft / 2);
+    const index = Math.floor(playhead);
+    if (index !== rise.center && rise.center >= 0) [rise.behind, rise.ahead] = index > rise.center ? [10, 22] : [22, 10];
     rise.seek(index);
 
     // Pick a visual for this scroll pass before the dissolve starts, even on a slow connection.
     if (dissolve === 0) riseForPass = null;
     else if (!riseForPass && (riseForPass === null || dissolve < .08)) riseForPass = Boolean(rise.bitmaps[0]);
     if (riseForPass === false || !rise.bitmaps[0]) {
-      riseCanvas.style.opacity = 0;
+      riseCanvas.style.opacity = riseRoom.style.opacity = 0;
       return false;
     }
 
     // A late decode must not move the camera past the requested frame and then back.
     // The canvas retains its pixels even when the previous bitmap has been released.
-    const step = Math.sign(index - riseShown);
+    const shown = Math.floor(riseShown);
+    const step = Math.sign(index - shown);
     let next = index;
-    while (next !== riseShown && !rise.bitmaps[next]) next -= step;
-    if (next !== riseShown) {
-      riseView.drawImage(rise.bitmaps[next], 0, 0, riseCanvas.width, riseCanvas.height);
-      riseShown = next;
+    while (next !== shown && !rise.bitmaps[next]) next -= step;
+    if (rise.bitmaps[next]) {
+      const part = next === index && rise.bitmaps[next + 1] ? playhead - next : 0;
+      if (next + part !== riseShown) drawFilm(next, part);
+      riseShown = next + part;
     }
     // Switch surfaces on the shared still, before either the footage or its crop starts moving.
     riseCanvas.style.opacity = dissolve >= .075 ? 1 : 0;
+    riseRoom.style.opacity = ease(.15, .23, dissolve).toFixed(3);
     return true;
   }
 
@@ -381,15 +407,34 @@
     const departure = ease(.20, .93, dissolve);
     const narrow = width <= height;
     const endWidth = narrow ? width * 1.24 : Math.max(width, height * ratio);
-    const filmWidth = lerp(portrait.height * riseCrop.width, endWidth, departure);
-    const filmHeight = filmWidth / ratio;
-    const endY = ((narrow ? .49 : .5) * height) - endWidth / ratio / 2;
-    const sideFeather = Math.min(180, filmWidth * .09, Math.max(0, (width - filmWidth) * .65));
-    riseCanvas.style.width = filmWidth + "px";
-    riseCanvas.style.height = filmHeight + "px";
-    riseCanvas.style.left = (width - filmWidth) / 2 + "px";
-    riseCanvas.style.top = lerp(portrait.y + portrait.height * riseCrop.top, endY, departure) + "px";
-    riseCanvas.style.setProperty("--rise-side-feather", sideFeather + "px");
+    const startWidth = portrait.height * riseCrop.width;
+    // The footage never grows; on top of its own retreat the whole picture keeps getting smaller.
+    const baseWidth = lerp(startWidth, Math.min(startWidth, endWidth), departure);
+    const filmWidth = baseWidth * (1 - PULL * ease(.16, 1.04, dissolve));
+    const scale = filmWidth / riseCanvas.width;
+    const baseTop = lerp(portrait.y + portrait.height * riseCrop.top,
+      narrow ? .49 * height - endWidth / ratio / 2 : (height - baseWidth / ratio) / 2, departure);
+    // Until the shoes are in the picture its lower edge stays down, later the group settles in the middle.
+    const hold = lerp(1, .5, ease(.35, .9, dissolve));
+    const left = (width - filmWidth) / 2;
+    const top = baseTop + (baseWidth - filmWidth) / ratio * hold;
+    riseCanvas.style.transform = "translate3d(" + left + "px," + top + "px,0) scale(" + scale + ")";
+    // On tall screens the footage ends at the belts for a while: there it fades into the dark instead of going on below.
+    const tall = width < height * 1.1;
+    riseRoom.style.display = tall ? "none" : "";
+    riseCanvas.style.setProperty("--rise-foot", tall ? "76%" : "94%");
+    if (dissolve > .14 && !tall) paintRoom(left, top, filmWidth, filmWidth / ratio);
+  }
+
+  function paintRoom(left, top, filmWidth, filmHeight) {
+    const w = riseRoom.width, h = riseRoom.height, kx = w / width, ky = h / height;
+    const W = riseCanvas.width, H = riseCanvas.height, edge = 8;
+    const x = [0, left * kx, (left + filmWidth) * kx, w], y = [0, top * ky, (top + filmHeight) * ky, h];
+    const sx = [[0, edge], [0, W], [W - edge, edge]], sy = [[0, edge], [0, H], [H - edge, edge]];
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+      if (x[c + 1] <= x[c] || y[r + 1] <= y[r]) continue;
+      roomView.drawImage(riseCanvas, sx[c][0], sy[r][0], sx[c][1], sy[r][1], x[c], y[r], x[c + 1] - x[c] + .5, y[r + 1] - y[r] + .5);
+    }
   }
 
   function render(time) {
@@ -404,12 +449,14 @@
     const distance = travel - gather.distance - dissolveDistance;
     const scrolled = -track.getBoundingClientRect().top - gather.distance;
     const realProgress = clamp(scrolled / Math.max(1, distance));
-    const dissolve = dissolveDistance ? clamp((scrolled - distance) / dissolveDistance) : 0;
+    const scrolledOut = dissolveDistance ? clamp((scrolled - distance) / dissolveDistance) : 0;
     const now = time || performance.now();
+    const dissolve = followScroll(scrolledOut, now, reduced || scrolledOut === 1 || realProgress < .5);
+    if (!reduced && (realProgress > 0 || gather.walk > 0)) footage.load();   // early: the first pack has to arrive before the rise
     if (gather.step(now)) requestRender();
     gather.release(realProgress > .4 || (realProgress < .25 ? false : null));   // free the walk once the faces are lit, decode it again on the way back
     const useRise = updateRise(realProgress, dissolve, reduced);
-    const fade = useRise ? ease(.59, .98, dissolve) : ease(.28, .94, dissolve);
+    const fade = useRise ? ease(.64, .98, scrolledOut) : ease(.28, .94, scrolledOut);
     stage.style.setProperty("--paper-fade", fade.toFixed(3));
     window.hitlPaper?.(fade);   // page.js: the next section starts on this paper
     updateCamera(time, !reduced && finePointer.matches && width > 700 && realProgress < .48);

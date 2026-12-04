@@ -139,7 +139,7 @@ html.js .site-nav.is-visible {
 .site-nav nav a:hover { color: var(--accent); }
 
 /* ---------- the studio dissolves into the paper surface ---------- */
-html.js .scroll-track.has-curtain { height: 533vh; height: 533svh; }
+html.js .scroll-track.has-curtain { height: 580vh; height: 580svh; }
 
 html.js .has-curtain .stage::after {
   content: "";

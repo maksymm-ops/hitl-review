@@ -24,17 +24,26 @@
   const MARK = { in: 1.0, settled: 1.42, leave: 1.8, gone: 2.2 };
   const REST_YAW = -.41;
 
-  let started = false;
-  const watcher = new IntersectionObserver(entries => {
-    if (started || !entries.some(entry => entry.isIntersecting) || !root.classList.contains("is-pinned")) return;
+  // Building the scanner blocks the page for about 0.25 s, so it waits until the paper hides the moving studio.
+  const brief = document.querySelector(".brief");
+  let started = false, near = false;
+  const start = () => {
+    if (started || !near || !root.classList.contains("is-pinned") || brief && !brief.classList.contains("is-paper")) return;
     started = true;
     watcher.disconnect();
+    paper.disconnect();
     const script = document.createElement("script");
     script.src = "assets/three-lite.min.js";
     script.onload = () => {
       try { build(window.THREE); } catch (error) { console.warn("3D scanner unavailable, keeping the image.", error); }
     };
     document.head.append(script);
+  };
+  const paper = new MutationObserver(start);
+  if (brief) paper.observe(brief, { attributeFilter: ["class"] });
+  const watcher = new IntersectionObserver(entries => {
+    near = entries.at(-1).isIntersecting;
+    start();
   }, { rootMargin: "120% 0px" });
   watcher.observe(act);
 

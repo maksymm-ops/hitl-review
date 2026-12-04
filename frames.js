@@ -2,8 +2,8 @@
 window.FrameSequence = class {
   // behind / ahead: how many frames around the playhead stay decoded. every: coarse frames that always stay,
   // so a fast scroll has something close to show.
-  constructor({ count, src, behind = 14, ahead = 14, every = 0, onload = () => {} }) {
-    Object.assign(this, { count, src, behind, ahead, every, onload });
+  constructor({ count, src, file, behind = 14, ahead = 14, every = 0, onload = () => {} }) {
+    Object.assign(this, { count, src, file, behind, ahead, every, onload });
     this.bitmaps = Array(count);
     this.files = Array(count);
     this.center = -1;
@@ -19,6 +19,7 @@ window.FrameSequence = class {
   }
 
   async decode(i) {
+    if (this.file) return createImageBitmap(await this.file(i), this.size);   // a Blob decodes off the main thread
     if (location.protocol === "file:") {
       const image = this.files[i] ??= Object.assign(new Image(), { src: this.src(i) });
       await image.decode();

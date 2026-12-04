@@ -100,16 +100,19 @@ a:focus-visible { outline: 1px solid var(--accent); outline-offset: 6px; }
   opacity: 0;
   pointer-events: none;
 }
+.studio-room { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
 .studio-rise {
   position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
   z-index: 0;
   display: block;
   opacity: 0;
   pointer-events: none;
   mask-image:
-    linear-gradient(to bottom, transparent, #000 9%, #000 89%, transparent),
-    linear-gradient(to right, transparent, #000 var(--rise-side-feather, 0px),
-      #000 calc(100% - var(--rise-side-feather, 0px)), transparent);
+    linear-gradient(to bottom, transparent, #000 9%, #000 var(--rise-foot, 94%), transparent),
+    linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
   mask-composite: intersect;
 }
 
