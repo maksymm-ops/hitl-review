@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141415">
+  <meta name="description" content="Concierge AI transformation for biotech and medtech, with hands-on guidance from Humans in the Loop.">
+  <title>Humans in the Loop — Concierge AI Transformation</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="scene.css?v=gather-22">
+  <link rel="stylesheet" href="page.css?v=gather-25">
+  <link rel="preload" as="image" href="assets/gather/start.avif" fetchpriority="high">
+  <script defer src="frames.js?v=gather-22"></script>
+  <script defer src="gather.js?v=gather-22"></script>
+  <script defer src="orb.js?v=gather-22"></script>
+  <script defer src="scene.js?v=gather-25"></script>
+  <script defer src="assets/lenis.min.js"></script>
+  <script defer src="page.js?v=gather-22"></script>
+  <script defer src="device.js?v=device-3"></script>
+</head>
+<body>
+  <header class="site-nav" id="site-nav">
+    <a class="nav-brand" href="#opening" data-jump="top" aria-label="Humans in the Loop — back to top">
+      <img src="assets/hitl-mark.svg" alt="" width="45" height="24">
+    </a>
+    <nav aria-label="Primary">
+      <a href="#problem">The Problem</a>
+      <a href="#how-it-works">How It Works</a>
+    </nav>
+    <a class="pill pill--small" href="https://human-intheloop.ch/book">Book a consultation<i aria-hidden="true"></i></a>
+  </header>
+
+  <main>
+    <!-- 01 · Opening, team reveal, and dissolve into The Problem -->
+    <div class="scroll-track has-curtain" id="opening">
+      <div class="stage">
+        <canvas id="scene" aria-hidden="true"></canvas>
+        <div class="gather" aria-hidden="true">
+          <img class="gather-plate" src="assets/gather/plate.avif" alt="">
+          <div class="gather-set">
+            <canvas class="gather-film" width="1920" height="1080"></canvas>
+            <img class="gather-start" src="assets/gather/start.avif" alt="" fetchpriority="high">
+            <img class="gather-end" src="assets/gather/end.avif" alt="">
+          </div>
+          <div class="gather-grain"></div>
+        </div>
+        <canvas class="studio-rise" width="1920" height="1080" aria-hidden="true"></canvas>
+        <div class="team-scrim" aria-hidden="true"></div>
+
+        <section class="opening panel is-visible" aria-labelledby="opening-title">
+          <div class="hero-copy">
+            <div class="hero-brand">
+              <img class="brand-mark" src="assets/hitl-mark.svg" alt="" width="120" height="64">
+              <span class="brand-caption">Humans in the Loop</span>
+            </div>
+            <h1 class="sr-only" id="opening-title">Who’s in the loop? We are. Your guides to AI in Biotech &amp; Medtech</h1>
+            <div class="titles" aria-hidden="true">
+              <p class="title question"><span class="ln"><span class="m"><i>Who’s in</i></span></span><span class="ln loop-word"><span class="m"><i>the l<svg viewBox="0 -530 816 560"><defs><mask id="loop-mask" maskUnits="userSpaceOnUse" x="-50" y="-600" width="920" height="700"><rect x="-50" y="-600" width="920" height="700" fill="#fff"/><path id="loop-gap" fill="#000"/></mask></defs><path id="loop-under" mask="url(#loop-mask)"/><path id="loop-over"/></svg>p?</i></span></span></p>
+              <!-- data-in: when each piece starts to appear, seconds on the walk timeline (gather.js) -->
+              <p class="title answer"><span class="ln"><span class="m" data-in="1.1"><i>We are.</i></span> <span class="m" data-in="1.72"><i>Your guides to AI</i></span></span><span class="ln"><span class="m flat" data-in="2.1"><i>in Biotech &amp; Medtech</i></span></span></p>
+            </div>
+          </div>
+          <div class="hero-foot">
+            <span>Focused</span>
+            <div class="hero-foot-center">
+              <span class="swiss-flag" aria-hidden="true"></span>
+              <span class="hero-foot-membership">Member of<br>Swiss Biotech Association</span>
+            </div>
+            <span>Responsible</span>
+          </div>
+        </section>
+
+        <section class="humans panel" id="humans" aria-labelledby="humans-title">
+          <h2 class="sr-only" id="humans-title">Meet the Humans</h2>
+          <div class="credits">
+            <article class="credit">
+              <div>
+                <h3>John Varaklis</h3>
+                <p class="role">Partner</p>
+              </div>
+              <p class="bio">Former global clinical operations leader at Novartis and Roche, with a focus on compliant AI.</p>
+            </article>
+            <article class="credit">
+              <div>
+                <h3>Kimberly Noel</h3>
+                <p class="role">CEO</p>
+              </div>
+              <p class="bio">Physician and clinical informaticist. Former global lead of AI advocacy at Roche.</p>
+            </article>
+            <article class="credit">
+              <div>
+                <h3>Tom Metcalfe</h3>
+                <p class="role">Partner</p>
+              </div>
+              <p class="bio">Advises on pharma, diagnostics, and the use of real-world evidence in drug development.</p>
+            </article>
+          </div>
+        </section>
+
+        <div class="studio-dip" aria-hidden="true"></div>
+
+        <div class="overhead-shot" aria-hidden="true">
+          <img src="assets/studio-overhead.webp" alt="" width="1672" height="941" decoding="async" fetchpriority="low">
+        </div>
+
+        <noscript>
+          <style>.scroll-track{height:auto}.stage{height:auto;position:relative;padding-top:100svh}.humans.panel{position:relative;visibility:visible;opacity:1;height:auto}.credits{position:relative;inset:auto;margin:0 auto;transform:none;padding:1.5rem 0}.opening.panel{height:100svh}.gather,.answer{display:none}</style>
+          <img class="still" src="assets/lighting-01-back.avif" alt="Three members of Humans in the Loop in silhouette">
+        </noscript>
+      </div>
+    </div>
+
+    <!-- 02 · The challenge: one statement at full width, the three barriers set small beneath it -->
+    <section class="brief sheet" id="problem" aria-labelledby="problem-title">
+      <div class="brief-pin">
+      <h2 class="manifesto" id="problem-title" data-lines>AI adoption is no longer optional — yet most businesses face barriers that prevent meaningful transformation.</h2>
+      <div class="grid brief-grid">
+        <p class="brief-note" data-reveal data-after="problem-title" style="--d:.3s">Digital transformation is imperative, but ROI and compliance are often unclear.</p>
+        <ul class="barriers">
+          <li data-reveal data-after="problem-title" style="--d:.36s">
+            <h3>High agility demands</h3>
+            <p>Legacy businesses struggle to keep pace with rapidly evolving AI capabilities and market expectations.</p>
+          </li>
+          <li data-reveal data-after="problem-title" style="--d:.44s">
+            <h3>Unclear ROI</h3>
+            <p>Significant financial investment in AI with uncertain returns, especially during periods of economic volatility.</p>
+          </li>
+          <li data-reveal data-after="problem-title" style="--d:.52s">
+            <h3>“Where to begin”</h3>
+            <p>Leaders need guidance on AI strategy, readiness assessments, vendor selection, and responsible implementation.</p>
+          </li>
+        </ul>
+      </div>
+      </div>
+    </section>
+
+    <!-- 03 · The loop: the paper closes into a circle, the three steps turn around it -->
+    <section class="act" id="how-it-works" aria-labelledby="act-title">
+      <div class="act-pin">
+        <div class="act-paper">
+          <p class="act-say" data-lines>Companies can effectively leverage AI and de-risk AI investments for business growth today and tomorrow — with the right guidance.</p>
+        </div>
+
+        <div class="act-dark">
+          <p class="act-say act-say--light" data-lines aria-hidden="true">Companies can effectively leverage AI and de-risk AI investments for business growth today and tomorrow — with the right guidance.</p>
+
+          <div class="act-head">
+            <h2 id="act-title">From AI readiness <em>to adoption.</em></h2>
+          </div>
+
+          <div class="loop" aria-hidden="true">
+            <svg class="loop-ring" viewBox="0 0 200 200" fill="none">
+              <circle cx="100" cy="100" r="99" class="loop-base"/>
+              <circle cx="100" cy="100" r="99" class="loop-arc" pathLength="360" transform="rotate(-90 100 100)"/>
+            </svg>
+            <span class="loop-station" style="--a:0deg"><b>1</b></span>
+            <span class="loop-station" style="--a:120deg"><b>2</b></span>
+            <span class="loop-station" style="--a:240deg"><b>3</b></span>
+            <canvas class="loop-fly" width="288" height="288"></canvas>
+          </div>
+
+          <ol class="steps">
+            <li class="step is-active" data-step>
+              <img class="step-art" src="assets/quick-scan-device.webp" alt="" width="1254" height="1254">
+              <h3 class="step-title"><span class="w w--l"><span>Quick</span></span> <span class="w w--r"><span>Scan</span></span></h3>
+              <dl class="spec">
+                <div><dt>Focus</dt><dd>AI Readiness Assessment</dd></div>
+                <div><dt>You leave with</dt><dd>AI Opportunity Mapping<br>Needs Assessment<br>Readiness Evaluation</dd></div>
+              </dl>
+              <p class="step-text">Assess your AI readiness and identify where AI can help your business.</p>
+            </li>
+            <li class="step" data-step>
+              <img class="step-art" src="assets/disc-workshops.svg" alt="" width="1000" height="1000" loading="lazy">
+              <h3 class="step-title"><span class="w w--l"><span>Executive</span></span> <span class="w w--r"><span>Workshops</span></span></h3>
+              <dl class="spec">
+                <div><dt>Focus</dt><dd>Leadership Upskilling</dd></div>
+                <div><dt>You leave with</dt><dd>Competency Mapping<br>Personalized Training<br>AI Development Programs</dd></div>
+              </dl>
+              <p class="step-text">Build your leadership team’s AI skills with training tailored to their roles.</p>
+            </li>
+            <li class="step" data-step>
+              <img class="step-art" src="assets/disc-leadership.svg" alt="" width="1000" height="1000" loading="lazy">
+              <h3 class="step-title"><span class="w w--l"><span>AI Strategic</span></span> <span class="w w--r"><span>Leadership</span></span></h3>
+              <dl class="spec">
+                <div><dt>Focus</dt><dd>Implementation &amp; Scale</dd></div>
+                <div><dt>You leave with</dt><dd>Governance Frameworks<br>OKR Setting<br>Vendor Evaluation &amp; Referrals</dd></div>
+              </dl>
+              <p class="step-text">Set up governance, evaluate tools and vendors, and define how you’ll measure progress.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

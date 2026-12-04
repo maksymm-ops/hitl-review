@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 64" fill="none">
+  <title>Humans in the Loop</title>
+  <defs>
+    <path id="h" d="M-4.5-5.5v11m9-11v11M-4.5 0h9"/>
+    <path id="spark" d="M0-3.5C.45-1.2 1.2-.45 3.5 0 1.2.45.45 1.2 0 3.5-.45 1.2-1.2.45-3.5 0-1.2-.45-.45-1.2 0-3.5Z"/>
+  </defs>
+  <g stroke="#f5edeb" stroke-width="1.9" stroke-linecap="square">
+    <use href="#h" x="9" y="32"/>
+    <use href="#h" x="32" y="11"/>
+    <use href="#h" x="32" y="53"/>
+    <use href="#h" x="60" y="32"/>
+    <use href="#h" x="88" y="11"/>
+    <use href="#h" x="88" y="53"/>
+    <use href="#h" x="111" y="32"/>
+  </g>
+  <g fill="#f3d9db">
+    <use href="#spark" x="15" y="17"/>
+    <use href="#spark" x="46" y="17"/>
+    <use href="#spark" x="74" y="17"/>
+    <use href="#spark" x="105" y="17"/>
+    <use href="#spark" x="15" y="47"/>
+    <use href="#spark" x="46" y="47"/>
+    <use href="#spark" x="74" y="47"/>
+    <use href="#spark" x="105" y="47"/>
+  </g>
+</svg>

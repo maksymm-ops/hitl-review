@@ -1,0 +1,441 @@
+/* ------------------------------------------------------------------
+   Humans in the Loop — everything after the opening scene.
+   scene.css is the opening scene and is not edited here.
+
+   The paper closes into a circle and a light marks each of the three steps.
+
+   Base rules are the plain page (small screens, reduced motion, no JS).
+   `html.is-pinned` (set by page.js) pins the steps on wide screens.
+------------------------------------------------------------------- */
+
+:root {
+  --edge: clamp(1.1rem, 2.6vw, 3rem);
+  --gap: clamp(.75rem, 1.6vw, 1.75rem);
+  --stage: #141415;
+  --soft: #b7aaaa;
+  --rose: #e8b6bd;
+  --ease-out: cubic-bezier(.19, 1, .22, 1);
+  --col-top: clamp(5.2rem, 12vh, 7rem);
+  --foot: clamp(1.5rem, 4.6vh, 3.4rem);
+}
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+body { overflow-x: clip; }
+ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
+::selection { background: #efbdc4; color: #100e10; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+}
+
+.sheet {
+  --on-muted: #6f6365;
+  --on-line: #100e1024;
+  --on-accent: #8a1840;
+  color-scheme: light;
+  background: var(--paper);
+  color: var(--ink);
+}
+.sheet a:focus-visible { outline-color: var(--on-accent); }
+
+
+/* label / value rows for the steps */
+.spec { font-size: .86rem; line-height: 1.4; }
+.spec > div {
+  display: grid;
+  grid-template-columns: 8.2em minmax(0, 1fr);
+  gap: 1rem;
+  padding: .68rem 0;
+  border-top: 1px solid var(--line);
+}
+.spec > div:last-child { border-bottom: 1px solid var(--line); }
+.spec dt { color: var(--soft); }
+.spec dd { font-weight: 600; }
+
+/* ---------- buttons ---------- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .9rem;
+  padding: .45rem .45rem .45rem 1.3rem;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color .35s ease;
+}
+.pill i {
+  position: relative;
+  flex: none;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: transform .6s var(--ease-out);
+}
+.pill i::before, .pill i::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: .7rem;
+  height: 1px;
+  background: var(--paper);
+  transform: translate(-50%, -50%);
+}
+.pill i::after { transform: translate(-50%, -50%) rotate(90deg); }
+.pill:hover { background: var(--accent); }
+.pill:hover i { transform: rotate(90deg); }
+.pill--small { gap: .7rem; padding: .3rem .3rem .3rem 1rem; font-size: .8rem; }
+.pill--small i { width: 1.9rem; height: 1.9rem; }
+.pill:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
+
+/* ---------- floating nav (from the first version): appears once the opening scene is covered ---------- */
+.site-nav { display: none; }
+html.js .site-nav {
+  position: fixed;
+  z-index: 40;
+  top: clamp(.6rem, 1.6vh, 1.1rem);
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.2vw, 2.2rem);
+  padding: .4rem .4rem .4rem 1.15rem;
+  border: 1px solid #f5ded71f;
+  border-radius: 999px;
+  background: #151214d1;
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
+  color: var(--paper);
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -160%);
+  transition: transform .8s var(--ease-out), opacity .4s ease, visibility 0s .8s;
+}
+html.js .site-nav.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition: transform .8s var(--ease-out), opacity .4s ease;
+}
+.nav-brand { display: flex; }
+.nav-brand img { display: block; width: 2.8rem; height: auto; }
+.site-nav nav { display: flex; gap: clamp(.9rem, 1.8vw, 1.7rem); }
+.site-nav nav a {
+  color: #e7dbd8;
+  font-size: .82rem;
+  text-decoration: none;
+  transition: color .3s ease;
+}
+.site-nav nav a:hover { color: var(--accent); }
+
+/* ---------- the studio dissolves into the paper surface ---------- */
+html.js .scroll-track.has-curtain { height: 533vh; height: 533svh; }
+
+html.js .has-curtain .stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: var(--paper);
+  opacity: var(--paper-fade, 0);
+  pointer-events: none;
+}
+
+.brief, .act { position: relative; }
+/* phones: a paper strip over the joint with the opening, otherwise a dark hairline shows there */
+html:not(.is-pinned) .brief { margin-top: -1px; }
+html:not(.is-pinned) .brief::before { content: ""; position: absolute; inset: -2px 0 auto; height: 4px; background: var(--paper); will-change: transform; }
+
+/* ---------- 02 · the challenge ---------- */
+.brief { min-height: 100vh; min-height: 100svh; padding: clamp(6rem, 13vw, 12rem) var(--edge) clamp(4rem, 9vw, 8rem); }
+.manifesto {
+  max-width: 19.5em;
+  font-family: var(--serif);
+  font-size: clamp(2.3rem, 5.5vw, 6rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -.022em;
+  text-wrap: balance;
+}
+/* wide screens: the section is already in place, pinned, when the paper covers the studio (20svh before the track ends);
+   leave a share of the free space below the cards */
+html.is-pinned .brief { z-index: 2; height: 180vh; height: 180svh; margin-top: -120vh; margin-top: -120svh; padding: 0; background: none; pointer-events: none; }
+html.is-pinned .brief-pin {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 6fr) auto minmax(0, 1fr);
+  height: 100vh;
+  height: 100svh;
+  padding: var(--col-top) var(--edge);
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+html.is-pinned .brief.is-on .brief-pin { opacity: 1; pointer-events: auto; }
+html.is-pinned .brief.is-paper { background: var(--paper); }
+html.is-pinned .manifesto { max-width: 14.2em; font-size: min(4.5vw, 9.4vh); }
+html.is-pinned .brief-grid { grid-row: 3; margin-top: 0; align-items: end; }
+.brief-grid { margin-top: clamp(3.5rem, 9vw, 9rem); align-items: start; }
+.brief-note {
+  grid-column: 1 / span 3;
+  max-width: 22ch;
+  font-size: clamp(1.05rem, 1.45vw, 1.3rem);
+  font-weight: 500;
+  line-height: 1.3;
+}
+.barriers {
+  grid-column: 4 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--gap);
+}
+.barriers li { padding-top: 1rem; border-top: 1px solid var(--on-line); }
+.barriers h3 { font-size: clamp(1.05rem, 1.35vw, 1.3rem); font-weight: 600; line-height: 1.2; }
+.barriers p { max-width: 32ch; margin-top: .8rem; color: var(--on-muted); font-size: .95rem; line-height: 1.5; text-wrap: pretty; }
+
+/* ---------- reveal: elements ease in as they enter the screen ---------- */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 1.6rem, 0);
+  transition: opacity .7s ease var(--d, 0s), transform .95s var(--ease-out) var(--d, 0s);
+}
+html.js [data-reveal].is-in { opacity: 1; transform: none; }
+
+/* headlines: every line rises from its own mask, as on the first screen (page.js splits the lines) */
+html.js [data-lines]:not(.is-split, .is-in) { visibility: hidden; }
+[data-lines] .line { display: block; overflow: hidden; width: fit-content; margin: -.1em -.06em -.24em; padding: .1em .06em .24em; white-space: nowrap; }
+[data-lines] .line > span { display: block; transform: translateY(125%); }
+[data-lines].is-in .line > span { transform: none; transition: transform .8s var(--ease-out) calc(var(--i) * .12s); }
+
+/* entrance: the logo here, the headline and the people in gather.js */
+@keyframes settle { from { opacity: 0; transform: translate3d(0, 1.1rem, 0); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  html.js .hero-brand { animation: settle 1s var(--ease-out) .05s backwards; }
+  /* the bottom row closes the entrance (gather.js adds is-in): Focused, Responsible, then the membership */
+  html.js .hero-foot > * { opacity: 0; transform: translate3d(0, .8rem, 0); transition: opacity .7s ease, transform .9s var(--ease-out); }
+  html.js .hero-foot.is-in > * { opacity: 1; transform: none; }
+  html.js .hero-foot > :last-child { transition-delay: .1s; }
+  html.js .hero-foot > .hero-foot-center { transition-delay: .22s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal] { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---------- 03 · the loop ---------- */
+.act-paper { padding: clamp(1rem, 4vw, 4rem) var(--edge) clamp(5rem, 12vw, 10rem); background: var(--paper); color: var(--ink); }
+.act-say {
+  max-width: 17em;
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 4.9vw, 5.4rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -.022em;
+  text-wrap: balance;
+}
+.act-say--light, .loop { display: none; }
+.act-dark {
+  --backdrop-height: min(150vw, 55rem);
+  position: relative;
+  background:
+    linear-gradient(180deg, transparent 58%, #100e104d 77%, var(--ink) 100%) center top / 100% var(--backdrop-height) no-repeat,
+    url("assets/act-studio-portrait.webp") center top / 100% var(--backdrop-height) no-repeat,
+    var(--ink);
+  color: var(--paper);
+}
+.act-head { padding: clamp(4rem, 10vw, 7rem) var(--edge) 0; }
+.act-head h2 {
+  font-family: var(--serif);
+  font-size: clamp(2.6rem, 8vw, 5rem);
+  font-weight: 400;
+  line-height: .95;
+  letter-spacing: -.022em;
+}
+.act-head h2 em { color: var(--rose); }
+.steps { display: grid; gap: clamp(4rem, 10vw, 7rem); margin-top: clamp(2.5rem, 7vw, 5rem); padding: 0 var(--edge) clamp(4rem, 9vw, 7rem); }
+.step { display: grid; gap: 1.2rem; }
+.step-art { width: min(72vw, 21rem); height: auto; aspect-ratio: 1; border: 1px solid #f2eae640; border-radius: 50%; }
+.step-title {
+  font-family: var(--serif);
+  font-size: clamp(3rem, 13vw, 6rem);
+  font-weight: 400;
+  line-height: .92;
+  letter-spacing: -.022em;
+}
+.step .spec { max-width: 26rem; }
+.step-text { max-width: 30ch; font-size: clamp(1.05rem, 1.45vw, 1.3rem); font-weight: 500; line-height: 1.35; text-wrap: pretty; }
+html.is-pinned .act { height: 490vh; height: 490svh; margin-top: -1px; }   /* no hairline between the two paper sections */
+html.is-pinned .act-pin {
+  --r0: min(28vh, 20vw);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+html.is-pinned .act-paper {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  padding: 0;
+  opacity: var(--paper-o, 1);
+  clip-path: circle(var(--iris, 150vmax) at 50% 50%);
+}
+html.is-pinned .act-say {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(88vw, 17em);
+  max-width: none;
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+html.is-pinned .act-say .line { margin-inline: auto; }
+html.is-pinned .act-say--light { display: block; z-index: 3; opacity: var(--say-o, 1); }
+html.is-pinned .act-dark {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 40% 38% at 100% 100%, #100e1099, transparent),
+    url("assets/act-studio-wide.webp") center / 100% 100% no-repeat,
+    var(--ink);
+}
+html.is-pinned .act-head {
+  position: absolute;
+  z-index: 4;
+  top: var(--col-top);
+  left: var(--edge);
+  padding: 0;
+  opacity: var(--ui-o, 0);
+}
+html.is-pinned .act-head h2 { font-size: clamp(1.7rem, 2.35vw, 2.6rem); line-height: .98; }
+
+html.is-pinned .loop {
+  display: block;
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--r0) * 2);
+  height: calc(var(--r0) * 2);
+  margin: calc(var(--r0) * -1) 0 0 calc(var(--r0) * -1);
+  opacity: var(--ring-o, 0);
+  pointer-events: none;
+}
+.loop-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.loop-base { stroke: #f2eae6; stroke-opacity: .38; vector-effect: non-scaling-stroke; }
+/* no non-scaling-stroke here: it would measure the dashes in screen pixels and break pathLength */
+.loop-arc { stroke: #efbdc4; stroke-width: .7; stroke-dasharray: 360; stroke-dashoffset: calc(360 - var(--arc, 0)); }
+.loop-station { position: absolute; top: 50%; left: 50%; width: 0; height: 0; }
+.loop-station { transform: rotate(var(--a)) translateY(calc(var(--r0) * -1)); }
+.loop-station::before {
+  content: "";
+  position: absolute;
+  width: .6rem;
+  height: .6rem;
+  margin: -.3rem;
+  border: 1px solid #f2eae6cc;
+  border-radius: 50%;
+  background: var(--stage);
+  transition: background-color .4s ease;
+}
+.loop-station.is-on::before { background: #f2eae6; }
+.loop-station b {
+  position: absolute;
+  top: -2.3rem;
+  left: 0;
+  color: var(--soft);
+  font-size: .8rem;
+  font-weight: 600;
+  line-height: 1;
+  transform: translate(-50%, -50%) rotate(calc(var(--a) * -1));
+  transition: color .4s ease;
+}
+.loop-station.is-on b { color: var(--paper); }
+.loop-fly {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 9rem;
+  height: 9rem;
+  margin: -4.5rem;
+  background: radial-gradient(circle, #ffd0cc5c 0, #e7788b2e 34%, #e7788b00 66%);
+  opacity: var(--fly-o, 0);
+  transform: rotate(var(--fly, 0deg)) translateY(calc(var(--r0) * -1)) rotate(calc(var(--fly, 0deg) * -1));
+}
+
+html.is-pinned .steps { display: block; margin: 0; padding: 0; }
+html.is-pinned .step { display: block; }
+html.is-pinned .step-art {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--r0) * 2);
+  margin: calc(var(--r0) * -1) 0 0 calc(var(--r0) * -1);
+  border: 0;
+  opacity: var(--near, 0);
+  transform: scale(calc(1 - .1 * var(--p, -1))) rotate(calc(var(--p, -1) * 26deg));
+}
+/* the live 3D scanner (device.js) stands in for the first image */
+.step-device { display: none; }
+html.is-pinned .step-art { pointer-events: none; }
+html.is-pinned .has-device .step-device { display: block; opacity: 1; height: calc(var(--r0) * 2); transform: none; touch-action: pan-y; }
+html.is-pinned .has-device img.step-art { visibility: hidden; }
+html.is-pinned .act.is-live .step.is-active .step-device { pointer-events: auto; }
+/* the faded paper and its line stay on top of the circle, so they must not catch the pointer */
+html.is-pinned .act.is-live .act-paper, html.is-pinned .act.is-live .act-say--light { pointer-events: none; }
+html.is-pinned .step-title { position: absolute; z-index: 4; inset: 0; font-size: min(5.4vw, 11vh); line-height: 1; pointer-events: none; }
+html.is-pinned .step-title .w {
+  position: absolute;
+  top: 50%;
+  margin-top: -.66em;
+  padding: .1em .12em .2em;
+  overflow: hidden;
+  white-space: nowrap;
+}
+html.is-pinned .w--l { right: calc(50% + var(--r0) + 1.9vw); }
+html.is-pinned .w--r { left: calc(50% + var(--r0) + 1.9vw); }
+/* the two halves pass each other with the scroll: left goes up, right goes down (--p from page.js) */
+html.is-pinned .step-title .w > span { display: block; }
+html.is-pinned .w--l > span { transform: translateY(calc(var(--p, -1) * -118%)); }
+html.is-pinned .w--r > span { transform: translateY(calc(var(--p, -1) * 118%)); }
+html.is-pinned .step:not(.is-shown) > :not(.step-device) { visibility: hidden; }
+html.is-pinned .step .spec, html.is-pinned .step-text {
+  position: absolute;
+  z-index: 4;
+  bottom: var(--foot);
+  opacity: var(--near, 0);
+  transform: translateY(calc(var(--p, -1) * -2.4rem));
+}
+html.is-pinned .step .spec { left: var(--edge); width: min(27vw, 24rem); max-width: none; }
+html.is-pinned .step-text { bottom: auto; right: var(--edge); width: min(23vw, 21rem); max-width: none; }
+
+/* ---------- small screens ---------- */
+@media (max-width: 860px) {
+  .site-nav nav { display: none; }
+  html.js .site-nav { gap: .9rem; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .brief-note, .barriers { grid-column: 1 / -1; }
+  .brief-note { margin-bottom: 2.4rem; }
+  .barriers { grid-template-columns: minmax(0, 1fr); row-gap: 1.8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .scroll-track.has-curtain { height: 290vh; height: 290svh; }
+  .pill i { transition: none; }
+}
+
+@media (max-height: 780px) {
+  html.is-pinned .spec > div { padding: .46rem 0; }
+}
